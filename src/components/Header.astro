@@ -19,12 +19,12 @@ const path = Astro.url.pathname;
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Main">
         {nav.map(({ href, label }) => {
           const active = path === href || (href !== "/" && path.startsWith(href));
-          return (
-            <a
-              href={href}
-              class={`transition-colors hover:text-flag-red ${active ? "text-flag-red" : "text-navy-700"}`}
-              aria-current={active ? "page" : undefined}
-            >
+          return active ? (
+            <span class="text-flag-red font-semibold cursor-default" aria-current="page">
+              {label}
+            </span>
+          ) : (
+            <a href={href} class="text-navy-700 transition-colors hover:text-flag-red">
               {label}
             </a>
           );
@@ -46,9 +46,16 @@ const path = Astro.url.pathname;
           </svg>
         </summary>
         <div class="absolute right-0 top-full mt-2 w-56 rounded-md border border-navy-100 bg-cream shadow-lg overflow-hidden">
-          {nav.map(({ href, label }) => (
-            <a href={href} class="block px-4 py-3 text-sm text-navy-800 hover:bg-navy-50">{label}</a>
-          ))}
+          {nav.map(({ href, label }) => {
+            const active = path === href || (href !== "/" && path.startsWith(href));
+            return active ? (
+              <span class="block px-4 py-3 text-sm font-semibold text-flag-red bg-navy-50 cursor-default" aria-current="page">
+                {label}
+              </span>
+            ) : (
+              <a href={href} class="block px-4 py-3 text-sm text-navy-800 hover:bg-navy-50">{label}</a>
+            );
+          })}
           <a href="/donate" class="block px-4 py-3 text-sm font-semibold bg-flag-red text-cream hover:bg-flag-red-dark">Donate</a>
         </div>
       </details>
