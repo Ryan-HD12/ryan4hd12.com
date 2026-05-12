@@ -1,0 +1,37 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-navy-100 bg-navy-900 text-navy-100">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <p class="font-display text-xl font-bold text-cream">Rhatigan for Colorado HD12</p>
+        <p class="mt-2 text-sm text-navy-200">Accountability of Governance.</p>
+      </div>
+
+      <nav aria-label="Footer" class="text-sm">
+        <p class="font-semibold text-cream uppercase tracking-wider text-xs mb-3">Campaign</p>
+        <ul class="space-y-2">
+          <li><a href="/about" class="hover:text-flag-red transition-colors">About Ryan</a></li>
+          <li><a href="/priorities" class="hover:text-flag-red transition-colors">Priorities</a></li>
+          <li><a href="/get-involved" class="hover:text-flag-red transition-colors">Get Involved</a></li>
+          <li><a href="/donate" class="hover:text-flag-red transition-colors">Donate</a></li>
+          <li><a href="/contact" class="hover:text-flag-red transition-colors">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="text-sm">
+        <p class="font-semibold text-cream uppercase tracking-wider text-xs mb-3">Contact</p>
+        <p class="text-navy-200">
+          <a href="mailto:ryan@ryan4hd12.com" class="hover:text-flag-red transition-colors">ryan@ryan4hd12.com</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-navy-700 flex flex-col sm:flex-row justify-between gap-4 text-xs text-navy-300">
+      <p>Paid for by Ryan Rhatigan HD12.</p>
+      <p>&copy; {year} Ryan Rhatigan HD12. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

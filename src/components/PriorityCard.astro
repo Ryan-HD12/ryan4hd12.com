@@ -1,0 +1,24 @@
+---
+import type { Priority } from "../data/priorities";
+
+interface Props {
+  priority: Priority;
+}
+
+const { priority } = Astro.props;
+---
+
+<article id={priority.slug} class="group relative border-l-4 border-flag-red bg-cream p-6 sm:p-8 transition-shadow hover:shadow-md">
+  <div class="flex items-baseline gap-4">
+    <span class="font-display text-2xl font-bold text-flag-red">{priority.number}</span>
+    <div class="flex-1">
+      <h3 class="font-display text-2xl sm:text-3xl font-bold text-navy-900 leading-tight">
+        {priority.title}
+      </h3>
+      <p class="mt-1 text-sm font-semibold uppercase tracking-wider text-navy-500">
+        {priority.tagline}
+      </p>
+    </div>
+  </div>
+  <p class="mt-4 text-navy-700 leading-relaxed">{priority.summary}</p>
+</article>

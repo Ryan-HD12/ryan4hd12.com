@@ -1,0 +1,18 @@
+---
+interface Props {
+  variant?: "light" | "dark";
+  class?: string;
+}
+const { variant = "dark", class: className = "" } = Astro.props;
+const navy = variant === "dark" ? "#0a2540" : "#fafaf7";
+const red = "#b91c1c";
+---
+
+<a href="/" class={`inline-flex items-baseline gap-2 ${className}`} aria-label="Ryan Rhatigan for Colorado House District 12">
+  <span class="font-display text-2xl font-bold tracking-tight" style={`color: ${navy}`}>
+    RHATIGAN
+  </span>
+  <span class="hidden sm:inline text-xs font-sans uppercase tracking-widest" style={`color: ${red}`}>
+    Colorado HD12
+  </span>
+</a>

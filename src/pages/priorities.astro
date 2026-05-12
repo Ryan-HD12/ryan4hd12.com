@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { priorities } from "../data/priorities";
+---
+
+<BaseLayout title="Priorities">
+  <section class="bg-navy-900 text-cream">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-flag-red">Priorities</p>
+      <h1 class="mt-2 font-display text-4xl sm:text-5xl font-bold leading-tight">
+        Five priorities for Colorado House District 12.
+      </h1>
+      <p class="mt-6 text-lg text-navy-100 leading-relaxed max-w-2xl">
+        Every priority on this campaign comes back to a single principle:
+        <strong class="text-cream">accountability of governance</strong>. Government should answer
+        to the people who fund it, and decisions should be made as close to home as possible.
+      </p>
+    </div>
+  </section>
+
+  <nav aria-label="Priorities" class="bg-cream border-b border-navy-100 sticky top-16 z-40">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 overflow-x-auto">
+      <ul class="flex gap-6 py-3 text-sm whitespace-nowrap">
+        {priorities.map((p) => (
+          <li>
+            <a href={`#${p.slug}`} class="text-navy-700 hover:text-flag-red font-medium">
+              <span class="text-flag-red font-bold">{p.number}.</span> {p.tagline}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+
+  <section class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-20">
+    {priorities.map((p) => (
+      <article id={p.slug} class="scroll-mt-32">
+        <div class="flex items-baseline gap-4 mb-4">
+          <span class="font-display text-4xl font-bold text-flag-red">{p.number}</span>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-navy-500">
+              Priority {p.number}
+            </p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 leading-tight">
+              {p.title}
+            </h2>
+          </div>
+        </div>
+        <p class="font-display text-xl sm:text-2xl italic text-flag-red mb-6">
+          {p.tagline}
+        </p>
+        <div class="space-y-5 text-navy-800 leading-relaxed text-lg">
+          {p.body.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="bg-navy-900 text-cream">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16 text-center">
+      <h2 class="font-display text-3xl sm:text-4xl font-bold">
+        Share these ideas. Help us win HD12.
+      </h2>
+      <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/get-involved" class="inline-flex justify-center items-center rounded-md bg-flag-red px-6 py-3 font-semibold text-cream hover:bg-flag-red-dark transition-colors">
+          Volunteer
+        </a>
+        <a href="/donate" class="inline-flex justify-center items-center rounded-md border border-navy-200 px-6 py-3 font-semibold text-cream hover:bg-navy-800 transition-colors">
+          Donate
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

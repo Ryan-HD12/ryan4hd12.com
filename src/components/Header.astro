@@ -1,0 +1,57 @@
+---
+import Wordmark from "./Wordmark.astro";
+
+const nav = [
+  { href: "/about", label: "About" },
+  { href: "/priorities", label: "Priorities" },
+  { href: "/get-involved", label: "Get Involved" },
+  { href: "/contact", label: "Contact" },
+];
+
+const path = Astro.url.pathname;
+---
+
+<header class="border-b border-navy-100 bg-cream/95 backdrop-blur sticky top-0 z-50">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between gap-4">
+      <Wordmark />
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Main">
+        {nav.map(({ href, label }) => {
+          const active = path === href || (href !== "/" && path.startsWith(href));
+          return (
+            <a
+              href={href}
+              class={`transition-colors hover:text-flag-red ${active ? "text-flag-red" : "text-navy-700"}`}
+              aria-current={active ? "page" : undefined}
+            >
+              {label}
+            </a>
+          );
+        })}
+        <a
+          href="/donate"
+          class="ml-2 inline-flex items-center rounded-md bg-flag-red px-4 py-2 text-sm font-semibold text-cream shadow-sm transition-colors hover:bg-flag-red-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flag-red"
+        >
+          Donate
+        </a>
+      </nav>
+
+      <details class="md:hidden relative">
+        <summary class="list-none cursor-pointer p-2 -mr-2" aria-label="Toggle menu">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-navy-800">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </summary>
+        <div class="absolute right-0 top-full mt-2 w-56 rounded-md border border-navy-100 bg-cream shadow-lg overflow-hidden">
+          {nav.map(({ href, label }) => (
+            <a href={href} class="block px-4 py-3 text-sm text-navy-800 hover:bg-navy-50">{label}</a>
+          ))}
+          <a href="/donate" class="block px-4 py-3 text-sm font-semibold bg-flag-red text-cream hover:bg-flag-red-dark">Donate</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
