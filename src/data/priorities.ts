@@ -26,10 +26,10 @@ export const priorities: Priority[] = [
     title: "Gamification of Education",
     tagline: "Reward students to learn.",
     summary:
-      "A point-based reward structure, AI-assisted classrooms, and tax incentives for employers who provide real-world rewards for academic achievement.",
+      "A point-based reward structure, AI-assisted classrooms, and tax incentives for suppliers who provide real-world rewards for academic achievement.",
     body: [
       "Kids respond to recognition. Programs that reward effort and mastery with tangible incentives — points, levels, real-world rewards — see engagement climb. We should bring that mechanic into Colorado's classrooms.",
-      "I support a point-based reward structure that recognizes student achievement, paired with AI-assisted instruction that meets each student where they are. Tax incentives for major employers who provide goods that match those rewards — a laptop for finishing Calculus I, for example — keep the program funded without growing the state budget. Education should feel like progress, not a chore.",
+      "I support a point-based reward structure that recognizes student achievement, paired with AI-assisted instruction that meets each student where they are. Tax incentives for major suppliers would help fund the goods that match those rewards. Finishing Calculus awards 5,000 points, which could be exchanged for a variety of rewards such as computers or outdoor supplies. This would allow large corporations to invest in the future by rewarding the next generation for engagement in the education system. Education should feel like progress, not a chore.",
     ],
   },
   {
