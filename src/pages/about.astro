@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import headshot from "../assets/ryan-headshot.jpg";
 ---
 
 <BaseLayout title="About Ryan">
@@ -11,10 +13,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
       <div class="md:col-span-1">
-        <!-- Replace src below when a headshot is provided -->
-        <div class="aspect-[4/5] rounded-lg bg-navy-100 border border-navy-200 flex items-center justify-center text-navy-400 text-sm">
-          Photo coming soon
-        </div>
+        <Image
+          src={headshot}
+          alt="Ryan Rhatigan, candidate for Colorado House District 12"
+          widths={[400, 600, 800]}
+          sizes="(max-width: 768px) 100vw, 320px"
+          loading="eager"
+          class="aspect-square w-full rounded-lg object-cover shadow-md border border-navy-100"
+        />
         <dl class="mt-6 text-sm space-y-3">
           <div>
             <dt class="font-semibold uppercase tracking-wider text-xs text-navy-500">Running for</dt>
